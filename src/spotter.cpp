@@ -352,6 +352,8 @@ void Spotter::look()
     std::ranges::sort(pids);
     QSet<QString> met;
     for (const int pid : std::as_const(pids)) {
+        if (!m_places.only.isEmpty() && !of(m_places.proc, pid, "environ", 1 << 20).split('\0').contains(m_places.only))
+            continue;
         const QList<QByteArray> words = of(m_places.proc, pid, "cmdline").split('\0');
         if (words[0].endsWith("/reaper") && words.value(1) == "SteamLaunch") {
             for (qsizetype i = 2; i < qMin<qsizetype>(words.size(), 6); ++i)

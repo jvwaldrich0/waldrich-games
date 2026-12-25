@@ -22,6 +22,7 @@ class Spotter : public QObject
 public:
     struct Places { // others only in a test
         QString proc = QStringLiteral("/proc");
+        QByteArray only; // "NAME=value": just the processes with this in their environment
         QString groups; // where the groups of the apps are
         QStringList reapers, wrappers, logs; // files
         QList<int> after{150, 1500, 5000}; // ms from a hint to looking

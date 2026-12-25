@@ -161,6 +161,9 @@ private Q_SLOTS:
     void initTestCase()
     {
         QVERIFY(Lab::make());
+        // The games of somebody who plays meanwhile, and those of the same test in another language, aren't of this one.
+        qputenv("VITRO_GAMES_TEST", QByteArray::number(getpid()));
+        places.only = "VITRO_GAMES_TEST=" + QByteArray::number(getpid());
         places.groups = Lab::home + u"/groups"_s;
         places.reapers = {reaperPath()};
         places.wrappers = {Lab::home + u"/wrapper/lutris-wrapper"_s};
