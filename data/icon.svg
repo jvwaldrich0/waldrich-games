@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f3f46"/><stop offset="1" stop-color="#1c1c1f"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+    <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbfd"/><stop offset="1" stop-color="#cfd0d8"/></linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="27" fill="url(#body)"/>
+  <rect x="8.750" y="8.750" width="110.500" height="110.500" rx="26.250" fill="none" stroke="url(#edge)" stroke-width="1.500"/>
+  <path d="M46 41H82C93 41 98.500 48 100.500 58L104.500 79C106.500 89.500 95.500 96 88 88L79.500 79H48.500L40 88C32.500 96 21.500 89.500 23.500 79L27.500 58C29.500 48 35 41 46 41Z" fill="url(#pad)"/>
+  <path d="M47 51V67M39 59H55" fill="none" stroke="#2a2a2f" stroke-width="6.500" stroke-linecap="round"/>
+  <circle cx="87.500" cy="53" r="4.600" fill="#3ea2ff"/>
+  <circle cx="87.500" cy="66" r="4.600" fill="#32d15a"/>
+  <circle cx="81" cy="59.500" r="4.600" fill="#ffd257"/>
+  <circle cx="94" cy="59.500" r="4.600" fill="#ff5d55"/>
+</svg>

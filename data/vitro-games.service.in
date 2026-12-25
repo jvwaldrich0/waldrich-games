@@ -1,0 +1,22 @@
+[Unit]
+Description=Vitro Games: knows which game runs, and counts its time
+PartOf=graphical-session.target
+After=graphical-session.target
+# whatever ends it, it comes back
+StartLimitIntervalSec=0
+
+[Service]
+Type=dbus
+BusName=@APP_ID@
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/vitro-gamesd
+Restart=always
+RestartSec=1
+Slice=background.slice
+NoNewPrivileges=yes
+# It speaks to the desktop and nobody else: it can't open a socket to the network
+RestrictAddressFamilies=AF_UNIX
+MemoryDenyWriteExecute=yes
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target

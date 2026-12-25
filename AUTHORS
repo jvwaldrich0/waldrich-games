@@ -1,0 +1,9 @@
+Joao V. Waldrich <contact@waldrich.lu>
+
+The look and the window come from the other Vitro apps, by the same author.
+Glyphs from Material Symbols, by Google (Apache-2.0, see LICENSES/material-symbols.txt)
+Used as libraries: Qt (LGPL-3.0), KWindowSystem (KDE, LGPL-2.1-or-later), SQLite (public domain), libyaml (MIT) and libevdev (MIT).
+
+What the app does was compared with Cartridges (GPL-3.0-or-later). How Heroic (GPL-3.0), Lutris (GPL-3.0-or-later) and Bottles
+(GPL-3.0) keep their lists was read in their public sources. No code of them is here.
+The games in the pictures, and their covers, are invented and were drawn for this.
