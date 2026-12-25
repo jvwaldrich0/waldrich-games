@@ -3,6 +3,7 @@
 #include "files.h"
 #include "lab.h"
 #include "start.h"
+#include "text.h"
 
 #include <QRandomGenerator>
 #include <sys/inotify.h>
@@ -85,6 +86,35 @@ private Q_SLOTS:
         QCOMPARE(games[u"steam:1009"_s].size, 9000);
     }
 
+    void liars()
+    {
+        Lab::addSteam();
+        const auto manifest = [](int file, const QByteArray &id, const QByteArray &folder) { Lab::write(Lab::steam() + u"/steamapps/appmanifest_%1.acf"_s.arg(file), "\"AppState\" { \"appid\" \"" + id + "\" \"name\" \"Liar\" \"StateFlags\" \"4\" \"installdir\" \"" + folder + "\" }"); };
+        manifest(1201, "1202", "a"); // another game than its file
+        manifest(1203, "1203", "../../../secret");
+        manifest(1204, "1204", "..");
+        Lab::write(Lab::home + u"/.local/share/bottles/library.yml"_s, "a:\n  id: 'x; rm'\n  name: Liar\n  bottle: {name: B, path: B}\n");
+        const auto games = read();
+        QVERIFY(!games.contains(u"steam:1201"_s) && !games.contains(u"steam:1202"_s) && !games.contains(u"bottles:x; rm"_s));
+        QCOMPARE(games[u"steam:1203"_s].name, u"Liar"_s);
+        QVERIFY(games[u"steam:1203"_s].folder.isEmpty() && games[u"steam:1204"_s].folder.isEmpty());
+        for (const char *bad : {"", "12a", "-1", "1 2", "1/2", "123456789012345678901", "\u0967"})
+            QVERIFY2(!Library::isNumber(QString::fromUtf8(bad)), bad);
+        QVERIFY(Library::isNumber(u"12884901888033554432"_s));
+        Lab::write(Lab::menu() + u"/open.desktop"_s, "[Desktop Entry]\nType=Application\nName=Open\nCategories=Game;\nExec=tiles \"a\n");
+        QVERIFY(!read().contains(u"desktop:open"_s)); // a quote is left open: nobody knows what it means
+        // what can't be seen, or turns the letters after it around
+        QCOMPARE(Text::name("a\u200bb\u202ec\nd"), u"a<U+200B>b<U+202E>c\u240ad"_s);
+        // no end of levels, and no file that isn't one or is too big
+        QVERIFY(!Files::vdf(QByteArray("\"a\"{").repeated(100) + QByteArray("}").repeated(100), [](const Files::Path &, const QByteArray &) {}));
+        const QString path = Lab::home + u"/pipe"_s;
+        QCOMPARE(mkfifo(QFile::encodeName(path).constData(), 0600), 0);
+        QCOMPARE(Files::open(path), -1);
+        QCOMPARE(Files::open(u"/dev/null"_s), -1);
+        Lab::write(Lab::home + u"/ten"_s, "0123456789");
+        QCOMPARE(Files::open(Lab::home + u"/ten"_s, 9), -1);
+    }
+
     void steamThroughALinkOnce()
     {
         Lab::addSteam();
@@ -165,7 +195,7 @@ private Q_SLOTS:
 
     void aDatabaseThatNeverEnds()
     {
-        QVERIFY(Lab::sql(Lab::lutris() + u"/pga.db"_s, "CREATE VIEW games AS WITH RECURSIVE n(id) AS (SELECT 1 UNION ALL SELECT id FROM n) SELECT id, 'x' name, 'x' slug, 'x' runner, 'x' directory, 0 lastplayed, 0 playtime, '' service, '' service_id, '' configpath, 0 installed FROM n;"));
+        QVERIFY(Lab::sql(Lab::lutris() + u"/pga.db"_s, "CREATE VIEW games AS WITH RECURSIVE n(id) AS (SELECT 1 UNION ALL SELECT id FROM n) SELECT id, 'x' name, 'x' slug, 'x' runner, 'x' directory, 0 lastplayed, 0 playtime, '' service, '' service_id, '' configpath, id - 1 installed FROM n;"));
         QElapsedTimer timer;
         timer.start();
         QCOMPARE(read().size(), 0);

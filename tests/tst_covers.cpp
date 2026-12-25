@@ -122,6 +122,10 @@ private Q_SLOTS:
         huge.replace(16, 8, QByteArray::fromHex("0000ea600000ea60"));
         Lab::write(path, huge);
         QVERIFY(decoder.read(path, QSize(20, 30)).isNull());
+        QImage wide(10'000, 7000, QImage::Format_Mono); // a true one, small as a file, and more points than any cover
+        wide.fill(0);
+        QVERIFY(wide.save(path, "png"));
+        QVERIFY(decoder.read(path, QSize(20, 30)).isNull());
         Lab::write(path, picture("png", QSize(40, 60), Qt::green));
         QVERIFY(!decoder.read(path, QSize(20, 30)).isNull());
     }
@@ -189,6 +193,17 @@ private Q_SLOTS:
             QVERIFY2(!Art::allowed(QUrl(QString::fromLatin1(bad))), bad);
     }
 
+    void aLibraryThatPointsElsewhere()
+    {
+        Game game;
+        game.key = u"heroic:legendary:a"_s;
+        game.source = u"epic"_s;
+        game.art = u"http://192.168.0.1/a.jpg"_s;
+        QVERIFY(Art::address(game).isEmpty());
+        game.art = u"https://cdn1.epicgames.com/a.jpg"_s;
+        QCOMPARE(Art::address(game).host(), u"cdn1.epicgames.com"_s);
+    }
+
     void network()
     {
         Shop shop;
@@ -203,6 +218,7 @@ private Q_SLOTS:
         QCOMPARE(shop.asked.size(), 1);
         QVERIFY(shop.asked[0].startsWith("GET /1.jpg HTTP/1.1\r\n"));
         QVERIFY2(!shop.asked[0].toLower().contains("cookie") && !shop.asked[0].contains("ana") && !shop.asked[0].toLower().contains("vitro") && !shop.asked[0].toLower().contains("referer"), shop.asked[0]);
+        QVERIFY2(shop.asked[0].contains("Accept-Language: *\r\n"), shop.asked[0]); // and not the one of the desktop
         QVERIFY(!wait(art, steam(1)).isNull());
         QCOMPARE(shop.asked.size(), 1); // it is kept
         wait(art, steam(2));

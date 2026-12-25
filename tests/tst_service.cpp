@@ -213,6 +213,7 @@ private Q_SLOTS:
         QTRY_COMPARE(around->held(false), 0);
         const auto game = steamGame(1001, 1500);
         QTRY_COMPARE_WITH_TIMEOUT(running(keeper), QStringList{u"steam:1001"_s}, 1000);
+        QCOMPARE(keeper.Start(u"steam:1001"_s, {}), u"running"_s);
         QTRY_VERIFY(state(keeper)[u"holding"_s].toBool());
         QCOMPARE(around->held(false), 1);
         QTRY_COMPARE(around->held(true), 1);
@@ -227,6 +228,7 @@ private Q_SLOTS:
         QCOMPARE(total.sessions, 1);
         QVERIFY2(total.seconds == 1, qPrintable(QString::number(total.seconds)));
         QCOMPARE(total.name, u"Paper Harbour"_s);
+        QVERIFY(!(QFile::permissions(Times::path()) & (QFile::ReadGroup | QFile::ReadOther)));
         QCOMPARE(state(keeper)[u"recent"_s][0][u"key"_s].toString(), u"steam:1001"_s);
     }
 
@@ -343,6 +345,22 @@ private Q_SLOTS:
             Keeper keeper(places);
             keeper.start();
             QVERIFY(Times::read().totals[u"steam:1001"_s].seconds >= 100 && Times::read().totals[u"steam:1001"_s].seconds <= 102);
+        }
+        // and a process that has the number and the moment of the old one is another one
+        const auto other = steamGame(1001, 1500);
+        {
+            Keeper keeper(places);
+            keeper.start();
+            QCOMPARE(running(keeper).size(), 1);
+        }
+        times = Times::read();
+        times.now[0].from -= 100'000;
+        times.boot = u"another"_s;
+        QVERIFY(times.write());
+        {
+            Keeper keeper(places);
+            keeper.start();
+            QVERIFY(Times::read().now.value(0).from > times.now[0].from + 50'000);
         }
     }
 

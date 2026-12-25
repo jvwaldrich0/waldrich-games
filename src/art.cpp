@@ -189,6 +189,7 @@ void Art::next()
         }
         QNetworkRequest request(url);
         request.setTransferTimeout(20'000);
+        request.setRawHeader("Accept-Language", "*"); // else Qt tells the one of the desktop
         request.setAttribute(QNetworkRequest::CookieLoadControlAttribute, QNetworkRequest::Manual);
         request.setAttribute(QNetworkRequest::CookieSaveControlAttribute, QNetworkRequest::Manual);
         QNetworkReply *reply = m_net->get(request);
