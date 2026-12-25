@@ -78,7 +78,7 @@ Rectangle {
             id: words
             anchors { left: parent.left; leftMargin: 37; right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
             Text { width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText; text: way.name; color: way.danger ? Theme.danger : Theme.text; font.pixelSize: 12 }
-            Text { visible: text !== ""; width: parent.width; elide: Text.ElideMiddle; textFormat: Text.PlainText; text: way.note; color: Theme.dim; font.pixelSize: 11 }
+            Text { visible: text !== ""; width: parent.width; elide: way.note.startsWith("/") ? Text.ElideMiddle : Text.ElideNone; wrapMode: way.note.startsWith("/") ? Text.NoWrap : Text.WordWrap; textFormat: Text.PlainText; text: way.note; color: Theme.dim; font.pixelSize: 11 }
         }
         MouseArea { id: over; anchors.fill: parent; hoverEnabled: true; onClicked: way.chosen() }
     }

@@ -23,6 +23,7 @@ Keeper::Keeper(const Spotter::Places &places, QObject *parent)
     m_beat.setInterval(5 * 60'000);
     m_beat.setTimerType(Qt::VeryCoarseTimer);
     m_close.setSingleShot(true);
+    m_close.setTimerType(Qt::PreciseTimer); // a coarse one can come a little too early, and then it is two rounds
     m_started.setSingleShot(true);
     connect(&m_beat, &QTimer::timeout, this, &Keeper::write);
     connect(&m_close, &QTimer::timeout, this, &Keeper::close);

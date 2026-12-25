@@ -255,8 +255,8 @@
 <context>
     <name>Keeper</name>
     <message>
-        <location filename="../src/keeper.cpp" line="175"/>
         <location filename="../src/keeper.cpp" line="176"/>
+        <location filename="../src/keeper.cpp" line="177"/>
         <source>A game is running</source>
         <translation>Hay un juego abierto</translation>
     </message>
@@ -271,7 +271,7 @@
     <message>
         <location filename="../qml/Main.qml" line="14"/>
         <source>Recently played</source>
-        <translation>Jugados recientemente</translation>
+        <translation>Recientes</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="14"/>
@@ -304,257 +304,257 @@
         <translation>Tamaño</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="72"/>
+        <location filename="../qml/Main.qml" line="77"/>
         <source>A favourite now</source>
         <translation>Ahora es un favorito</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="72"/>
-        <location filename="../qml/Main.qml" line="86"/>
+        <location filename="../qml/Main.qml" line="77"/>
+        <location filename="../qml/Main.qml" line="91"/>
         <source>No favourite any more</source>
         <translation>Quitar de favoritos</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="77"/>
+        <location filename="../qml/Main.qml" line="82"/>
         <source>%1 is hidden</source>
         <translation>%1 está oculto</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="77"/>
+        <location filename="../qml/Main.qml" line="82"/>
         <source>%1 is shown again</source>
         <translation>%1 se muestra de nuevo</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="77"/>
+        <location filename="../qml/Main.qml" line="82"/>
         <source>Undo</source>
         <translation>Deshacer</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="84"/>
+        <location filename="../qml/Main.qml" line="89"/>
         <source>Play</source>
         <translation>Jugar</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="85"/>
+        <location filename="../qml/Main.qml" line="90"/>
         <source>Details</source>
         <translation>Detalles</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="86"/>
+        <location filename="../qml/Main.qml" line="91"/>
         <source>Make it a favourite</source>
         <translation>Marcar como favorito</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="87"/>
-        <location filename="../qml/Main.qml" line="345"/>
+        <location filename="../qml/Main.qml" line="92"/>
+        <location filename="../qml/Main.qml" line="350"/>
         <source>Choose a cover</source>
         <translation>Elegir una carátula</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="89"/>
+        <location filename="../qml/Main.qml" line="94"/>
         <source>Forget the chosen cover</source>
         <translation>Olvidar la carátula elegida</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="90"/>
+        <location filename="../qml/Main.qml" line="95"/>
         <source>Show it again</source>
         <translation>Mostrar de nuevo</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="90"/>
+        <location filename="../qml/Main.qml" line="95"/>
         <source>Hide it</source>
         <translation>Ocultar</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="92"/>
+        <location filename="../qml/Main.qml" line="97"/>
         <source>Open its folder</source>
         <translation>Abrir su carpeta</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="94"/>
+        <location filename="../qml/Main.qml" line="99"/>
         <source>Proton and launch options</source>
         <translation>Proton y opciones de lanzamiento</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="96"/>
+        <location filename="../qml/Main.qml" line="101"/>
         <source>Change this entry</source>
         <translation>Cambiar esta entrada</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="98"/>
+        <location filename="../qml/Main.qml" line="103"/>
         <source>Uninstall…</source>
         <translation>Desinstalar…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="103"/>
+        <location filename="../qml/Main.qml" line="108"/>
         <source>What you saved in the game may go with it: many games keep it in their folder or in their prefix. Copy it first if you want to be sure.</source>
         <translation>Sus partidas pueden irse con él: muchos juegos las guardan en su carpeta o en su prefijo. Cópielas antes si quiere estar seguro.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="105"/>
+        <location filename="../qml/Main.qml" line="110"/>
         <source>Show it in Steam</source>
         <translation>Mostrarlo en Steam</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="105"/>
+        <location filename="../qml/Main.qml" line="110"/>
         <source>Ask Steam to uninstall it</source>
         <translation>Pedir a Steam que lo desinstale</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="105"/>
+        <location filename="../qml/Main.qml" line="110"/>
         <source>It is only a shortcut there. Its files stay.</source>
         <translation>Allí es solo un acceso directo. Sus archivos se quedan.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="105"/>
+        <location filename="../qml/Main.qml" line="110"/>
         <source>Steam asks you once more</source>
         <translation>Steam le pregunta una vez más</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="107"/>
+        <location filename="../qml/Main.qml" line="112"/>
         <source>Open %1</source>
         <translation>Abrir %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="107"/>
+        <location filename="../qml/Main.qml" line="112"/>
         <source>It is uninstalled there, from its page</source>
         <translation>Se desinstala allí, desde su página</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="109"/>
+        <location filename="../qml/Main.qml" line="114"/>
         <source>Look into its prefix first</source>
         <translation>Mirar antes en su prefijo</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="111"/>
+        <location filename="../qml/Main.qml" line="116"/>
         <source>Look into its folder first</source>
         <translation>Mirar antes en su carpeta</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="112"/>
+        <location filename="../qml/Main.qml" line="117"/>
         <source>Uninstall %1?</source>
         <translation>¿Desinstalar %1?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="112"/>
+        <location filename="../qml/Main.qml" line="117"/>
         <source>Vitro Games deletes nothing itself.</source>
         <translation>Vitro Games no borra nada.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="114"/>
-        <location filename="../qml/Main.qml" line="243"/>
+        <location filename="../qml/Main.qml" line="119"/>
+        <location filename="../qml/Main.qml" line="248"/>
         <source>Sort by</source>
         <translation>Ordenar por</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="146"/>
+        <location filename="../qml/Main.qml" line="151"/>
         <source>It isn&apos;t installed any more.</source>
         <translation>Ya no está instalado.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="146"/>
+        <location filename="../qml/Main.qml" line="151"/>
         <source>The disk of this game isn&apos;t there.</source>
         <translation>El disco de este juego no se encuentra.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="146"/>
+        <location filename="../qml/Main.qml" line="151"/>
         <source>Its launcher isn&apos;t installed any more.</source>
         <translation>El programa que lo inicia ya no está instalado.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="146"/>
+        <location filename="../qml/Main.qml" line="151"/>
         <source>It runs already.</source>
         <translation>Ya está abierto.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="146"/>
+        <location filename="../qml/Main.qml" line="151"/>
         <source>It couldn&apos;t be started. The journal of systemd says why.</source>
         <translation>No se pudo iniciar. El journal de systemd dice por qué.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="146"/>
+        <location filename="../qml/Main.qml" line="151"/>
         <source>The service of Vitro Games doesn&apos;t answer, so nothing can be started.</source>
         <translation>El servicio de Vitro Games no responde, así que no se puede iniciar nada.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="146"/>
+        <location filename="../qml/Main.qml" line="151"/>
         <source>It can&apos;t be written. Look at ~/.local/share/vitro-games.</source>
         <translation>No se puede escribir. Mire en </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="146"/>
+        <location filename="../qml/Main.qml" line="151"/>
         <source>This isn&apos;t a picture that can be used: JPEG, PNG or WebP.</source>
         <translation>Esta imagen no se puede usar: elija JPEG, PNG o WebP.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="146"/>
+        <location filename="../qml/Main.qml" line="151"/>
         <source>This folder isn&apos;t there any more.</source>
         <translation>Esta carpeta ya no existe.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="244"/>
+        <location filename="../qml/Main.qml" line="249"/>
         <source>As covers</source>
         <translation>Como carátulas</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="244"/>
+        <location filename="../qml/Main.qml" line="249"/>
         <source>As a list</source>
         <translation>Como lista</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="245"/>
-        <location filename="../qml/Main.qml" line="317"/>
+        <location filename="../qml/Main.qml" line="250"/>
+        <location filename="../qml/Main.qml" line="322"/>
         <source>Add a game</source>
         <translation>Añadir un juego</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="246"/>
+        <location filename="../qml/Main.qml" line="251"/>
         <source>Preferences</source>
         <translation>Preferencias</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="287"/>
-        <location filename="../qml/Main.qml" line="305"/>
+        <location filename="../qml/Main.qml" line="292"/>
+        <location filename="../qml/Main.qml" line="310"/>
         <source>Games</source>
         <translation>Juegos</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="315"/>
+        <location filename="../qml/Main.qml" line="320"/>
         <source>Looking for your games…</source>
         <translation>Buscando sus juegos…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="315"/>
+        <location filename="../qml/Main.qml" line="320"/>
         <source>No game with these words</source>
         <translation>Ningún juego con estas palabras</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="315"/>
+        <location filename="../qml/Main.qml" line="320"/>
         <source>No favourites yet</source>
         <translation>Aún no hay favoritos</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="315"/>
+        <location filename="../qml/Main.qml" line="320"/>
         <source>Nothing was played yet</source>
         <translation>Aún no se ha jugado a nada</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="315"/>
+        <location filename="../qml/Main.qml" line="320"/>
         <source>Nothing is hidden</source>
         <translation>No hay nada oculto</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="315"/>
+        <location filename="../qml/Main.qml" line="320"/>
         <source>No games found</source>
         <translation>No se encontraron juegos</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="316"/>
+        <location filename="../qml/Main.qml" line="321"/>
         <source>Vitro Games looks in Steam, Heroic, Lutris, Bottles, Flatpak and the applications menu. A game that none of them knows can be added.</source>
         <translation>Vitro Games busca en Steam, Heroic, Lutris, Bottles, Flatpak y el menú de aplicaciones. Un juego que ninguno conozca se puede añadir.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="345"/>
+        <location filename="../qml/Main.qml" line="350"/>
         <source>Pictures</source>
         <translation>Imágenes</translation>
     </message>
@@ -577,97 +577,97 @@
         <translation>Algo que ningún otro programa conoce</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="29"/>
+        <location filename="../qml/OwnSheet.qml" line="31"/>
         <source>It needs a name.</source>
         <translation>Falta un nombre.</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="29"/>
+        <location filename="../qml/OwnSheet.qml" line="31"/>
         <source>Choose a program that can be started, or a Windows program (.exe).</source>
         <translation>Elija un programa que se pueda iniciar, o un programa de Windows (.exe).</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="29"/>
+        <location filename="../qml/OwnSheet.qml" line="31"/>
         <source>Windows programs need Wine, which isn&apos;t installed. Lutris, Bottles, Heroic or Steam bring their own.</source>
         <translation>Los programas de Windows necesitan Wine, que no está instalado. Lutris, Bottles, Heroic y Steam traen el suyo.</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="29"/>
+        <location filename="../qml/OwnSheet.qml" line="31"/>
         <source>A quote is left open in the options.</source>
         <translation>Falta cerrar las comillas en las opciones.</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="29"/>
+        <location filename="../qml/OwnSheet.qml" line="31"/>
         <source>The folder to start in isn&apos;t there.</source>
         <translation>La carpeta inicial no existe.</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="29"/>
+        <location filename="../qml/OwnSheet.qml" line="31"/>
         <source>It can&apos;t be written. Look at ~/.local/share/vitro-games.</source>
         <translation>No se puede escribir. Mire en </translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="35"/>
+        <location filename="../qml/OwnSheet.qml" line="37"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="39"/>
+        <location filename="../qml/OwnSheet.qml" line="41"/>
         <source>Program</source>
         <translation>Programa</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="42"/>
+        <location filename="../qml/OwnSheet.qml" line="44"/>
         <source>Choose</source>
         <translation>Elegir</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="44"/>
+        <location filename="../qml/OwnSheet.qml" line="46"/>
         <source>Options</source>
         <translation>Opciones</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="44"/>
+        <location filename="../qml/OwnSheet.qml" line="46"/>
         <source>None</source>
         <translation>Ninguna</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="45"/>
+        <location filename="../qml/OwnSheet.qml" line="47"/>
         <source>Start in</source>
         <translation>Iniciar en</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="45"/>
+        <location filename="../qml/OwnSheet.qml" line="47"/>
         <source>The folder of the program</source>
         <translation>La carpeta del programa</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="47"/>
+        <location filename="../qml/OwnSheet.qml" line="49"/>
         <source>It is started just as you write it here, without a shell. Its files are never changed.</source>
         <translation>Se inicia tal como lo escriba aquí, sin un shell. Sus archivos nunca se cambian.</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="52"/>
+        <location filename="../qml/OwnSheet.qml" line="54"/>
         <source>Choose the program of the game</source>
         <translation>Elija el programa del juego</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="61"/>
+        <location filename="../qml/OwnSheet.qml" line="63"/>
         <source>Save</source>
         <translation>Guardar</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="61"/>
+        <location filename="../qml/OwnSheet.qml" line="63"/>
         <source>Add</source>
         <translation>Añadir</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="62"/>
+        <location filename="../qml/OwnSheet.qml" line="64"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../qml/OwnSheet.qml" line="63"/>
+        <location filename="../qml/OwnSheet.qml" line="65"/>
         <source>Remove this entry</source>
         <translation>Quitar esta entrada</translation>
     </message>
@@ -854,7 +854,7 @@
     <name>Shelf</name>
     <message>
         <location filename="../qml/Shelf.qml" line="12"/>
-        <source>Go on playing</source>
+        <source>Continue playing</source>
         <translation>Seguir jugando</translation>
     </message>
     <message>

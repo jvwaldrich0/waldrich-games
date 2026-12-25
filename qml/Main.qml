@@ -38,9 +38,14 @@ Window {
     minimumHeight: 480
     visible: true
 
-    function come(wanted) {
+    function back() { // to the eyes
         left = false;
-        visibility === Window.Minimized ? showNormal() : show();
+        if (Qt.platform.pluginName.startsWith("wayland") && !eye.open)
+            hide(); // there a program can minimize its window, but not undo that: a new one is shown
+        filledBefore ? showMaximized() : visibility === Window.FullScreen ? show() : showNormal();
+    }
+    function come(wanted) {
+        back();
         raise();
         requestActivate();
         if (views.some(v => v.id === wanted))
@@ -137,8 +142,8 @@ Window {
             }
         }
         function onEnded() {
-            if (window.left && window.visibility === Window.Minimized)
-                window.filledBefore ? window.showMaximized() : window.showNormal();
+            if (window.left && !eye.open)
+                window.back();
             window.left = false;
         }
         function onSaid(word) {

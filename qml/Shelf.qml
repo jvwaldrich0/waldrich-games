@@ -9,7 +9,7 @@ Item {
     readonly property int columns: Math.max(1, Math.min(3, Math.floor(width / 250)))
     height: on ? 158 : 0
     visible: on
-    Text { x: 8; y: 2; textFormat: Text.PlainText; text: qsTr("Go on playing"); color: Theme.dim; font { pixelSize: 12; weight: Font.DemiBold } }
+    Text { x: 8; y: 2; textFormat: Text.PlainText; text: qsTr("Continue playing"); color: Theme.dim; font { pixelSize: 12; weight: Font.DemiBold } }
     Row {
         x: 8
         y: 24
