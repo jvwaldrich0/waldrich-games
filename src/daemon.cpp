@@ -15,18 +15,18 @@ using namespace Qt::StringLiterals;
 int main(int argc, char *argv[])
 {
     if (geteuid() == 0) {
-        fputs("vitro-gamesd doesn't run as root.\n", stderr);
+        fputs("waldrich-gamesd doesn't run as root.\n", stderr);
         return 1;
     }
     umask(0077);
     QCoreApplication app(argc, argv);
-    app.setApplicationName(u"vitro-gamesd"_s);
+    app.setApplicationName(u"waldrich-gamesd"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     QTranslator translator;
-    if (translator.load(QLocale(), u"vitro-games"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-games"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
     QCommandLineParser parser;
-    parser.setApplicationDescription(u"Knows which game runs, counts its time and holds back notices meanwhile, for Vitro Games"_s);
+    parser.setApplicationDescription(u"Knows which game runs, counts its time and holds back notices meanwhile, for Waldrich Games"_s);
     parser.addHelpOption();
     parser.addVersionOption();
     parser.process(app);

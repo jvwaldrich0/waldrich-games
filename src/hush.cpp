@@ -78,7 +78,7 @@ void Hush::settle(bool screen)
         Hold &hold = screen ? m_screen : m_notices;
         auto message = QDBusMessage::createMethodCall(service, path, service, u"Inhibit"_s);
         message.setAutoStartService(false);
-        message << (screen ? u"Vitro Games"_s : QStringLiteral(APP_ID)) << hold.why;
+        message << (screen ? u"Games"_s : QStringLiteral(APP_ID)) << hold.why;
         if (!screen)
             message << QVariantMap();
         auto *wait = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message, 5000), this);

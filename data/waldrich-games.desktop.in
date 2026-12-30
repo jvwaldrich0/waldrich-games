@@ -1,23 +1,23 @@
 [Desktop Entry]
 Type=Application
-Name=Vitro Games
+Name=Games
 GenericName=Game library
 GenericName[es]=Biblioteca de juegos
 GenericName[pt]=Biblioteca de jogos
 Comment=All your games in one place, from Steam, Heroic, Lutris, Bottles, Flatpak and the menu
 Comment[es]=Todos sus juegos en un lugar, de Steam, Heroic, Lutris, Bottles, Flatpak y el menú
 Comment[pt]=Todos os seus jogos em um lugar, do Steam, Heroic, Lutris, Bottles, Flatpak e do menu
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-games
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-games
 Icon=@APP_ID@
 Terminal=false
 StartupNotify=true
-StartupWMClass=vitro-games
+StartupWMClass=waldrich-games
 Categories=Qt;KDE;Game;
-Keywords=games;library;launcher;steam;heroic;lutris;bottles;proton;vitro;jogos;biblioteca;juegos;
+Keywords=games;library;launcher;steam;heroic;lutris;bottles;proton;waldrich;jogos;biblioteca;juegos;
 Actions=recent;
 
 [Desktop Action recent]
 Name=Recently played
 Name[es]=Jugados recientemente
 Name[pt]=Jogados recentemente
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-games --page recent
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-games --page recent

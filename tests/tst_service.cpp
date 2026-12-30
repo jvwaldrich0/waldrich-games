@@ -162,8 +162,8 @@ private Q_SLOTS:
     {
         QVERIFY(Lab::make());
         // The games of somebody who plays meanwhile, and those of the same test in another language, aren't of this one.
-        qputenv("VITRO_GAMES_TEST", QByteArray::number(getpid()));
-        places.only = "VITRO_GAMES_TEST=" + QByteArray::number(getpid());
+        qputenv("WALDRICH_GAMES_TEST", QByteArray::number(getpid()));
+        places.only = "WALDRICH_GAMES_TEST=" + QByteArray::number(getpid());
         places.groups = Lab::home + u"/groups"_s;
         places.reapers = {reaperPath()};
         places.wrappers = {Lab::home + u"/wrapper/lutris-wrapper"_s};
@@ -449,7 +449,7 @@ private Q_SLOTS:
         QVERIFY(around->take().isEmpty());
         QCOMPARE(keeper.Start(u"own:a1"_s, {}), QString());
         words = around->take()[0].split(u'|');
-        QVERIFY(words[0].startsWith(u"app-io.github.jvwaldrich0.VitroGames.own.a1@"_s));
+        QVERIFY(words[0].startsWith(u"app-lu.waldrich.Games.own.a1@"_s));
         QVERIFY(words.contains(u"$HOME"_s) && words.contains(u"%h"_s) && words.contains(u";ls"_s));
         for (const QString &key : {u"steam:4242"_s, u"steam:1001; rm"_s, QString(), u"../x"_s})
             QCOMPARE(keeper.Start(key, {}), u"unknown"_s);

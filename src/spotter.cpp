@@ -378,7 +378,7 @@ void Spotter::look()
             const qsizetype at = around.indexOf(wanted);
             return at < 0 ? QString() : QString::fromUtf8(around.sliced(at + wanted.size(), qMin<qsizetype>(300, qMax(at + wanted.size(), around.indexOf('\0', at + 1)) - at - wanted.size())));
         };
-        QString what = value("VITRO_GAMES_KEY");
+        QString what = value("WALDRICH_GAMES_KEY");
         if (what.isEmpty())
             if (const QString app = value("HEROIC_APP_NAME"), runner = value("HEROIC_APP_RUNNER"); !app.isEmpty() && !runner.isEmpty())
                 what = u"heroic:"_s + runner + u':' + app;

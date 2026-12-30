@@ -97,7 +97,7 @@ int Decoder::main()
         close(none);
     }
     int argc = 1;
-    char name[] = "vitro-games", *argv[] = {name, nullptr};
+    char name[] = "waldrich-games", *argv[] = {name, nullptr};
     QCoreApplication app(argc, argv); // for where the plugins are
     QImageReader::setAllocationLimit(256);
     if (!confine())

@@ -14,7 +14,7 @@
 class Keeper : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroGames")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Games")
 
 public:
     explicit Keeper(const Spotter::Places &places, QObject *parent = nullptr);

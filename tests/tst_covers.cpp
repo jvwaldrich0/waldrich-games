@@ -217,7 +217,7 @@ private Q_SLOTS:
         QVERIFY(near(wait(art, steam(1)).pixelColor(30, 45), Qt::red));
         QCOMPARE(shop.asked.size(), 1);
         QVERIFY(shop.asked[0].startsWith("GET /1.jpg HTTP/1.1\r\n"));
-        QVERIFY2(!shop.asked[0].toLower().contains("cookie") && !shop.asked[0].contains("ana") && !shop.asked[0].toLower().contains("vitro") && !shop.asked[0].toLower().contains("referer"), shop.asked[0]);
+        QVERIFY2(!shop.asked[0].toLower().contains("cookie") && !shop.asked[0].contains("ana") && !shop.asked[0].toLower().contains("waldrich") && !shop.asked[0].toLower().contains("referer"), shop.asked[0]);
         QVERIFY2(shop.asked[0].contains("Accept-Language: *\r\n"), shop.asked[0]); // and not the one of the desktop
         QVERIFY(!wait(art, steam(1)).isNull());
         QCOMPARE(shop.asked.size(), 1); // it is kept
@@ -270,7 +270,7 @@ int main(int argc, char **argv)
             return 255;
         int worked = 0;
         worked |= open("/etc/passwd", O_RDONLY) >= 0 ? 1 : 0;
-        worked |= open("/tmp/vitro-games-test", O_CREAT | O_WRONLY, 0600) >= 0 ? 2 : 0;
+        worked |= open("/tmp/waldrich-games-test", O_CREAT | O_WRONLY, 0600) >= 0 ? 2 : 0;
         worked |= socket(AF_INET, SOCK_STREAM, 0) >= 0 || socket(AF_UNIX, SOCK_STREAM, 0) >= 0 ? 4 : 0;
         worked |= kill(getppid(), 0) == 0 ? 8 : 0;
         worked |= open("/proc/self/environ", O_RDONLY) >= 0 ? 16 : 0;

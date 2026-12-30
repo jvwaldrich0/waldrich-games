@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro Games
+# Waldrich Games
 
 **All your games in one window, whichever launcher they come from. For KDE Plasma 6, in dark and light glass.**
 
@@ -57,7 +57,7 @@ The time that the launcher counted and the time counted here are shown apart, be
 
 ## Quiet
 
-*Hold notices* uses the do-not-disturb of Plasma, only while a game runs. Critical notices and the alarms of [Vitro Clock](https://github.com/jvwaldrich0/vitro-clock) come through, and what was held waits in the history. When you let the notices through in Plasma yourself, that counts until the game ends. It is off until you turn it on.
+*Hold notices* uses the do-not-disturb of Plasma, only while a game runs. Critical notices and the alarms of [Waldrich Clock](https://github.com/jvwaldrich0/waldrich-clock) come through, and what was held waits in the history. When you let the notices through in Plasma yourself, that counts until the game ends. It is off until you turn it on.
 
 The screen stays on while a game runs, unless the game or something else sees to that already.
 
@@ -86,20 +86,20 @@ You need Qt 6.9 or later, KWindowSystem 6, SQLite, libyaml, libevdev, systemd, C
 
 ```sh
 sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem sqlite libyaml libevdev
-git clone https://github.com/jvwaldrich0/vitro-games
-cd vitro-games
+git clone https://github.com/jvwaldrich0/waldrich-games
+cd waldrich-games
 ./install.sh
 ```
 
 It installs for your user only, in `~/.local`. `./install.sh --remove` takes it out, and leaves your times and your own entries. It doesn't become the default for anything, `steam:` links included.
 
 ```sh
-vitro-games                  # the window
-vitro-games --page recent    # or all, favourites, steam, gog, lutris...
-systemctl --user status vitro-games.service
+waldrich-games                  # the window
+waldrich-games --page recent    # or all, favourites, steam, gog, lutris...
+systemctl --user status waldrich-games.service
 ```
 
-[Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) shows the game that runs and its time, starts the last ones, and can hold the notices. It isn't needed.
+[Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) shows the game that runs and its time, starts the last ones, and can hold the notices. It isn't needed.
 
 ## Keyboard and controller
 

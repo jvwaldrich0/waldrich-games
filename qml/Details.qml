@@ -139,7 +139,7 @@ Rectangle {
                 topPadding: 4
                 Fact { name: qsTr("Last played"); value: Say.ago(panel.it.last) }
                 Fact { name: qsTr("Time played"); note: panel.it.counted >= 0 ? qsTr("Counted by %1").arg(panel.launcher) : ""; value: panel.it.counted >= 0 ? Say.time(panel.it.counted) : "" }
-                Fact { name: panel.it.counted >= 0 ? qsTr("Counted here") : qsTr("Time played"); note: panel.it.counted >= 0 ? qsTr("The same hours again, since you have Vitro Games") : qsTr("Counted here. %1 doesn't count.").arg(panel.launcher); value: panel.it.own > 0 || panel.it.counted < 0 ? Say.time(panel.it.own) : "" }
+                Fact { name: panel.it.counted >= 0 ? qsTr("Counted here") : qsTr("Time played"); note: panel.it.counted >= 0 ? qsTr("The same hours again, since you have Waldrich Games") : qsTr("Counted here. %1 doesn't count.").arg(panel.launcher); value: panel.it.own > 0 || panel.it.counted < 0 ? Say.time(panel.it.own) : "" }
                 Rectangle { width: parent.width; height: 1; color: Theme.line }
                 Fact { name: qsTr("Game"); value: panel.sizes.folder >= 0 ? Say.bytes(panel.sizes.folder) : "" }
                 Fact { name: panel.it.source === "flatpak" ? qsTr("Its data") : qsTr("Prefix"); note: panel.it.shared ? qsTr("Other games are in it too") : panel.it.source === "flatpak" ? "" : qsTr("Windows for this game, often with your saves"); value: panel.sizes.prefix >= 0 ? Say.bytes(panel.sizes.prefix) : "" }

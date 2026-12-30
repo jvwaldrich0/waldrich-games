@@ -85,7 +85,7 @@ QStringList Start::words(const Game &game, const QString &what, bool overlay)
         out = QStringList{u"konsole"_s, u"-e"_s} + out;
     }
     if (game.source == u"bottles" && out[0] == u"flatpak") // so that it is known inside too
-        out.insert(2, u"--env=VITRO_GAMES_KEY="_s + game.key);
+        out.insert(2, u"--env=WALDRICH_GAMES_KEY="_s + game.key);
     return out;
 }
 
@@ -103,7 +103,7 @@ bool Start::run(const Game &game, const QString &what, bool overlay, const QStri
         return false;
     QStringList around;
     if (game.source == u"bottles" && what == u"start")
-        around << u"VITRO_GAMES_KEY="_s + game.key;
+        around << u"WALDRICH_GAMES_KEY="_s + game.key;
     if (!token.isEmpty() && token.size() < 1000 && !token.contains(u'\n'))
         around << u"XDG_ACTIVATION_TOKEN="_s + token << u"DESKTOP_STARTUP_ID="_s + token;
     QList<Property> properties{
