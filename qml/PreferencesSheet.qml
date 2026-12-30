@@ -10,7 +10,7 @@ Sheet {
     light: true
     cardWidth: 500
     title: qsTr("Preferences")
-    subtitle: "Vitro Games " + Qt.application.version
+    subtitle: "Games " + Qt.application.version
     onAccepted: open = false
     onDismissed: app.rest()
     component Own: Toggle { // one of the service
@@ -21,11 +21,11 @@ Sheet {
     }
     Card {
         title: qsTr("While a game runs")
-        Line { text: qsTr("Hold notices"); note: qsTr("Plasma keeps them for afterwards. Critical ones and the alarms of Vitro Clock still come through."); Own { name: "hold"; label: qsTr("Hold notices") } }
+        Line { text: qsTr("Hold notices"); note: qsTr("Plasma keeps them for afterwards. Critical ones and the alarms of Waldrich Clock still come through."); Own { name: "hold"; label: qsTr("Hold notices") } }
         Line { text: qsTr("Keep the screen on"); note: qsTr("Only when the game doesn't do it itself."); Own { name: "awake"; label: qsTr("Keep the screen on") } }
         Line { visible: sheet.now.gamemode === true; text: "GameMode"; note: qsTr("Asks it to give the game more of the processor."); Own { name: "boost"; label: "GameMode" } }
         Line { visible: sheet.now.mangohud === true; text: "MangoHud"; note: qsTr("Numbers over the picture, for games that no launcher starts. In Steam, write “mangohud %command%” in the launch options."); Own { name: "overlay"; label: "MangoHud" } }
-        Words { visible: sheet.now.hold === undefined; color: Theme.warning; text: qsTr("The service of Vitro Games doesn't answer, so nothing of this happens.") }
+        Words { visible: sheet.now.hold === undefined; color: Theme.warning; text: qsTr("The service of Waldrich Games doesn't answer, so nothing of this happens.") }
         Words { visible: sheet.now.hold !== undefined && (!sheet.now.gamemode || !sheet.now.mangohud); text: qsTr("Not installed, and not needed: %1").arg([sheet.now.gamemode ? "" : "GameMode", sheet.now.mangohud ? "" : "MangoHud"].filter(t => t).join(", ")) }
     }
     Card {

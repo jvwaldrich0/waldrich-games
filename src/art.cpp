@@ -17,7 +17,7 @@ using namespace Qt::StringLiterals;
 
 namespace
 {
-QString cache() { return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + u"/vitro-games/covers"_s; }
+QString cache() { return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + u"/waldrich-games/covers"_s; }
 QString hash(const QString &text) { return QString::fromLatin1(QCryptographicHash::hash(text.toUtf8(), QCryptographicHash::Sha256).toHex()); }
 constexpr int Week = 7 * 86400;
 }

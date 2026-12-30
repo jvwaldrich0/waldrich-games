@@ -33,7 +33,7 @@ struct Glass { // the window, and somebody in front of it
     Glass()
     {
         engine->setInitialProperties({{u"desk"_s, QVariant::fromValue(desk.get())}});
-        engine->loadFromModule("VitroGames", "Main");
+        engine->loadFromModule("WaldrichGames", "Main");
         window = qobject_cast<QQuickWindow *>(engine->rootObjects().value(0));
         if (!window || !QTest::qWaitForWindowExposed(window))
             qFatal("no window");
@@ -120,7 +120,7 @@ struct Glass { // the window, and somebody in front of it
 class Service : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroGames")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Games")
 
 public:
     QStringList asked;
@@ -264,7 +264,7 @@ private Q_SLOTS:
         QVERIFY(glass.says(QGuiApplication::translate("Main", "The disk of this game isn't there.")));
         QDBusConnection(u"service"_s).unregisterService(QStringLiteral(APP_ID));
         glass.desk->play(u"steam:1002"_s);
-        QVERIFY(glass.says(QGuiApplication::translate("Main", "The service of Vitro Games doesn't answer, so nothing can be started.")));
+        QVERIFY(glass.says(QGuiApplication::translate("Main", "The service of Waldrich Games doesn't answer, so nothing can be started.")));
     }
 
     void uninstalling()

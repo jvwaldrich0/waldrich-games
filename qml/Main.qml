@@ -31,7 +31,7 @@ Window {
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: (views.find(v => v.id === desk.view)?.name ?? "") + " — Vitro Games"
+    title: (views.find(v => v.id === desk.view)?.name ?? "") + " — Games"
     width: 1160
     height: 760
     minimumWidth: 380
@@ -114,7 +114,7 @@ Window {
             all.push({ name: qsTr("Look into its prefix first"), note: it.prefix, glyph: "folder-open", act: () => desk.open(it.prefix) });
         else if (it.folder)
             all.push({ name: qsTr("Look into its folder first"), note: it.folder, glyph: "folder-open", act: () => desk.open(it.folder) });
-        question.ask(qsTr("Uninstall %1?").arg(it.name), qsTr("Vitro Games deletes nothing itself.") + (it.shortcut ? "" : " " + saves), all, "warning");
+        question.ask(qsTr("Uninstall %1?").arg(it.name), qsTr("Waldrich Games deletes nothing itself.") + (it.shortcut ? "" : " " + saves), all, "warning");
     }
     function order(at) { picker.show(orders, orders.findIndex(o => o.id === desk.choices.order), i => desk.choose("order", orders[i].id), at, qsTr("Sort by")); }
     function type(event) { finder.type(event); }
@@ -148,7 +148,7 @@ Window {
         }
         function onSaid(word) {
             window.mine = false;
-            window.toast(({ unknown: qsTr("It isn't installed any more."), away: qsTr("The disk of this game isn't there."), launcher: qsTr("Its launcher isn't installed any more."), running: qsTr("It runs already."), failed: qsTr("It couldn't be started. The journal of systemd says why."), service: qsTr("The service of Vitro Games doesn't answer, so nothing can be started."), shelf: qsTr("It can't be written. Look at ~/.local/share/vitro-games."), picture: qsTr("This isn't a picture that can be used: JPEG, PNG or WebP."), folder: qsTr("This folder isn't there any more.") })[word] ?? word, "error");
+            window.toast(({ unknown: qsTr("It isn't installed any more."), away: qsTr("The disk of this game isn't there."), launcher: qsTr("Its launcher isn't installed any more."), running: qsTr("It runs already."), failed: qsTr("It couldn't be started. The journal of systemd says why."), service: qsTr("The service of Waldrich Games doesn't answer, so nothing can be started."), shelf: qsTr("It can't be written. Look at ~/.local/share/waldrich-games."), picture: qsTr("This isn't a picture that can be used: JPEG, PNG or WebP."), folder: qsTr("This folder isn't there any more.") })[word] ?? word, "error");
         }
     }
     property bool filledBefore: false
@@ -318,7 +318,7 @@ Window {
                 spacing: 10
                 Glyph { anchors.horizontalCenter: parent.horizontalCenter; size: 44; name: window.desk.words ? "search" : "sports-esports"; color: Theme.faint }
                 Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; textFormat: Text.PlainText; text: window.desk.reading ? qsTr("Looking for your games…") : window.desk.words ? qsTr("No game with these words") : window.desk.view === "favourites" ? qsTr("No favourites yet") : window.desk.view === "recent" ? qsTr("Nothing was played yet") : window.desk.view === "hidden" ? qsTr("Nothing is hidden") : qsTr("No games found"); color: Theme.text; font { pixelSize: 15; weight: Font.DemiBold } }
-                Words { visible: text !== ""; horizontalAlignment: Text.AlignHCenter; text: window.desk.reading || window.desk.words ? "" : window.desk.view === "all" ? qsTr("Vitro Games looks in Steam, Heroic, Lutris, Bottles, Flatpak and the applications menu. A game that none of them knows can be added.") : "" }
+                Words { visible: text !== ""; horizontalAlignment: Text.AlignHCenter; text: window.desk.reading || window.desk.words ? "" : window.desk.view === "all" ? qsTr("Waldrich Games looks in Steam, Heroic, Lutris, Bottles, Flatpak and the applications menu. A game that none of them knows can be added.") : "" }
                 PillButton { visible: window.desk.view === "all" && !window.desk.words && !window.desk.reading; anchors.horizontalCenter: parent.horizontalCenter; glyph: "add"; text: qsTr("Add a game"); onClicked: own.begin() }
             }
         }

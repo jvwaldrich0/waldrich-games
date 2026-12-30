@@ -712,7 +712,7 @@ Library::Found Library::read(const Shelf &shelf, const QList<Game> &before)
     return out;
 }
 
-static QString memory() { return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + u"/vitro-games/library.json"_s; }
+static QString memory() { return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + u"/waldrich-games/library.json"_s; }
 
 QList<Game> Library::remembered()
 {
@@ -765,7 +765,7 @@ QStringList Library::command(const Game &game, const QString &what)
 
 // ---- the shelf
 
-QString Shelf::folder() { return data() + u"/vitro-games"_s; }
+QString Shelf::folder() { return data() + u"/waldrich-games"_s; }
 
 Shelf Shelf::read()
 {

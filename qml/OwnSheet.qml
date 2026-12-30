@@ -28,7 +28,7 @@ Sheet {
         if (!open) // Enter comes from the line and from the sheet
             return;
         const bad = app.desk.put({ id: was.id ?? "", name: name.text, program: program.text, arguments: words.text, folder: folder.text });
-        wrong = ({ "": "", name: qsTr("It needs a name."), program: qsTr("Choose a program that can be started, or a Windows program (.exe)."), wine: qsTr("Windows programs need Wine, which isn't installed. Lutris, Bottles, Heroic or Steam bring their own."), arguments: qsTr("A quote is left open in the options."), folder: qsTr("The folder to start in isn't there."), shelf: qsTr("It can't be written. Look at ~/.local/share/vitro-games.") })[bad] ?? bad;
+        wrong = ({ "": "", name: qsTr("It needs a name."), program: qsTr("Choose a program that can be started, or a Windows program (.exe)."), wine: qsTr("Windows programs need Wine, which isn't installed. Lutris, Bottles, Heroic or Steam bring their own."), arguments: qsTr("A quote is left open in the options."), folder: qsTr("The folder to start in isn't there."), shelf: qsTr("It can't be written. Look at ~/.local/share/waldrich-games.") })[bad] ?? bad;
         if (bad)
             return;
         open = false;

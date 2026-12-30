@@ -1,5 +1,5 @@
 [Unit]
-Description=Vitro Games: knows which game runs, and counts its time
+Description=Waldrich Games: knows which game runs, and counts its time
 PartOf=graphical-session.target
 After=graphical-session.target
 # whatever ends it, it comes back
@@ -8,7 +8,7 @@ StartLimitIntervalSec=0
 [Service]
 Type=dbus
 BusName=@APP_ID@
-ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/vitro-gamesd
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-gamesd
 Restart=always
 RestartSec=1
 Slice=background.slice

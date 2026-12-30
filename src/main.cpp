@@ -18,7 +18,7 @@ using namespace Qt::StringLiterals;
 class Door : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroGames.Window")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Games.Window")
 
 public:
     using QObject::QObject;
@@ -35,21 +35,21 @@ int main(int argc, char *argv[])
     if (argc == 2 && !qstrcmp(argv[1], "--decoder")) // the helper for pictures
         return Decoder::main();
     if (geteuid() == 0) {
-        fputs("Vitro Games doesn't run as root, and doesn't need to.\n", stderr);
+        fputs("Waldrich Games doesn't run as root, and doesn't need to.\n", stderr);
         return 1;
     }
     QApplication app(argc, argv);
-    app.setOrganizationName(u"vitro-games"_s);
-    app.setApplicationName(u"vitro-games"_s);
+    app.setOrganizationName(u"waldrich-games"_s);
+    app.setApplicationName(u"waldrich-games"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     app.setDesktopFileName(QStringLiteral(APP_ID));
-    app.setApplicationDisplayName(u"Vitro Games"_s);
+    app.setApplicationDisplayName(u"Games"_s);
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral(APP_ID), QIcon(u":/icon.svg"_s)));
 
     QTranslator plurals, translator;
-    if (plurals.load(u":/i18n/vitro-games_en.qm"_s)) // "1 day ago", "2 days ago"
+    if (plurals.load(u":/i18n/waldrich-games_en.qm"_s)) // "1 day ago", "2 days ago"
         app.installTranslator(&plurals);
-    if (translator.load(QLocale(), u"vitro-games"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-games"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
 
     QCommandLineParser parser;
@@ -71,7 +71,7 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.setInitialProperties({{u"desk"_s, QVariant::fromValue(&desk)}});
-    engine.loadFromModule("VitroGames", "Main");
+    engine.loadFromModule("WaldrichGames", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
     const auto come = [&](const QString &page) { QMetaObject::invokeMethod(engine.rootObjects().constFirst(), "come", QVariant(page)); };

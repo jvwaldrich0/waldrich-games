@@ -3,7 +3,7 @@
 
 #include "library.h"
 
-// Starts a program as the desktop does: systemd runs it in a group of its own. So it goes on when Vitro Games is closed, and
+// Starts a program as the desktop does: systemd runs it in a group of its own. So it goes on when Waldrich Games is closed, and
 // its end is known. The words of the command go to the kernel as they are: there is no shell in between.
 namespace Start
 {

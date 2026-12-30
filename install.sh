@@ -5,9 +5,9 @@
 # usage: install.sh [--remove]
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); build=$here/build
-prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=io.github.jvwaldrich0.VitroGames
+prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=lu.waldrich.Games
 desktop=$data/applications/$id.desktop; icon=$data/icons/hicolor/scalable/apps/$id.svg
-bus=$data/dbus-1/services; unit=$data/systemd/user/vitro-games.service
+bus=$data/dbus-1/services; unit=$data/systemd/user/waldrich-games.service
 
 refresh() { # the menu and the icons, where these tools exist
     { update-desktop-database -q "$data/applications" || true; kbuildsycoca6 || true; } > /dev/null 2>&1
@@ -16,11 +16,11 @@ refresh() { # the menu and the icons, where these tools exist
 
 case ${1:-} in
 --remove)
-    systemctl --user disable --now vitro-games.service 2> /dev/null || true
-    rm -f "$prefix/bin/vitro-games" "$prefix/bin/vitro-gamesd" "$desktop" "$icon" "$bus/$id.service" "$bus/$id.Window.service" "$unit"
+    systemctl --user disable --now waldrich-games.service 2> /dev/null || true
+    rm -f "$prefix/bin/waldrich-games" "$prefix/bin/waldrich-gamesd" "$desktop" "$icon" "$bus/$id.service" "$bus/$id.Window.service" "$unit"
     systemctl --user daemon-reload 2> /dev/null || true
     refresh
-    echo "Removed. The time you played, your covers and the games you added stay in $data/vitro-games. Your games weren't touched."
+    echo "Removed. The time you played, your covers and the games you added stay in $data/waldrich-games. Your games weren't touched."
     exit ;;
 "") ;;
 *)
@@ -29,16 +29,16 @@ case ${1:-} in
 esac
 
 cmake -S "$here" -B "$build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$prefix" > /dev/null
-cmake --build "$build" -j"${JOBS:-$(nproc)}" --target vitro-games vitro-gamesd > /dev/null
+cmake --build "$build" -j"${JOBS:-$(nproc)}" --target waldrich-games waldrich-gamesd > /dev/null
 # install replaces the file instead of writing into it, so an open window goes on
-install -Dm755 -t "$prefix/bin" "$build/vitro-games" "$build/vitro-gamesd"
+install -Dm755 -t "$prefix/bin" "$build/waldrich-games" "$build/waldrich-gamesd"
 install -Dm644 "$build/$id.desktop" "$desktop"
 install -Dm644 -t "$bus" "$build/$id.service" "$build/$id.Window.service"
-install -Dm644 "$build/vitro-games.service" "$unit"
+install -Dm644 "$build/waldrich-games.service" "$unit"
 install -Dm644 "$here/data/icon.svg" "$icon"
 refresh
 if systemctl --user daemon-reload 2> /dev/null; then
-    systemctl --user enable -q vitro-games.service
-    systemctl --user restart vitro-games.service # a game that runs meanwhile goes on being counted
+    systemctl --user enable -q waldrich-games.service
+    systemctl --user restart waldrich-games.service # a game that runs meanwhile goes on being counted
 fi # without systemd it is the bus that starts it
-echo "Installed. It is in the applications menu as Vitro Games."
+echo "Installed. It is in the applications menu as Games."
