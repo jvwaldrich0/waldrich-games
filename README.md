@@ -99,7 +99,7 @@ waldrich-games --page recent    # or all, favourites, steam, gog, lutris...
 systemctl --user status waldrich-games.service
 ```
 
-[Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) shows the game that runs and its time, starts the last ones, and can hold the notices. It isn't needed.
+[Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) shows the game that runs and its time, starts the last ones, and can hold the notices. It isn't needed.
 
 ## Keyboard and controller
 
