@@ -20,6 +20,11 @@ public:
     explicit Keeper(const Spotter::Places &places, QObject *parent = nullptr);
     bool claim(); // the name on the bus: there is one of it
     void start();
+    struct Played {
+        QString key, name;
+        qint64 last = 0; // seconds since 1970, 0 when it isn't known
+    };
+    QList<Played> games() const; // without the hidden ones, the one played last first
     int grace = 2000; // ms between the end of one process of a game and the beginning of the next
 
 public Q_SLOTS:

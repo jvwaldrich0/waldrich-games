@@ -197,6 +197,14 @@
     </message>
 </context>
 <context>
+    <name>Finder</name>
+    <message>
+        <location filename="../src/finder.cpp" line="31"/>
+        <source>Play</source>
+        <translation>Jugar</translation>
+    </message>
+</context>
+<context>
     <name>GameCard</name>
     <message>
         <location filename="../qml/GameCard.qml" line="47"/>
