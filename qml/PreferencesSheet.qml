@@ -8,7 +8,7 @@ Sheet {
     readonly property var now: desk.now
     glyph: "settings"
     light: true
-    cardWidth: 500
+    cardWidth: Theme.px(500)
     title: qsTr("Preferences")
     subtitle: "Games " + Qt.application.version
     onAccepted: open = false

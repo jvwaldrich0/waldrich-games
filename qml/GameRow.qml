@@ -8,9 +8,9 @@ Item {
     required property int index
     property var app
     property Item list
-    readonly property bool wide: width > 620
+    readonly property bool wide: width > Theme.px(620)
     width: list?.width ?? 0
-    height: 58
+    height: Theme.px(58)
     Accessible.role: Accessible.ListItem
     Accessible.name: item.name + ", " + Say.source(item.source)
     Accessible.onPressAction: app.reveal(item.key)
@@ -27,25 +27,25 @@ Item {
         }
         onDoubleClicked: mouse => { if (mouse.button === Qt.LeftButton) row.app.play(row.item.key); }
     }
-    Cover { id: face; x: 9; anchors.verticalCenter: parent.verticalCenter; width: 30; height: 44; radius: 6; small: true; desk: row.app.desk; key: row.item.key ?? ""; stamp: row.item.cover ?? 0; opacity: row.item.there ? 1 : 0.4 }
+    Cover { id: face; x: 9; anchors.verticalCenter: parent.verticalCenter; width: Theme.px(30); height: Theme.px(44); radius: 6; small: true; desk: row.app.desk; key: row.item.key ?? ""; stamp: row.item.cover ?? 0; opacity: row.item.there ? 1 : 0.4 }
     Column {
         anchors { left: face.right; leftMargin: 12; right: numbers.left; rightMargin: 10; verticalCenter: parent.verticalCenter }
         spacing: 2
         Row {
             width: parent.width
             spacing: 6
-            Text { width: Math.min(implicitWidth, parent.width - (star.visible ? 20 : 0)); elide: Text.ElideRight; textFormat: Text.PlainText; text: row.item.name ?? ""; color: Theme.text; font { pixelSize: 13; weight: Font.Medium } }
-            Glyph { id: star; visible: row.item.favourite === true; anchors.verticalCenter: parent.verticalCenter; name: "star"; size: 13; color: Theme.dark ? "#ffd257" : "#c98a00" }
+            Text { width: Math.min(implicitWidth, parent.width - (star.visible ? 7 + Theme.px(13) : 0)); elide: Text.ElideRight; textFormat: Text.PlainText; text: row.item.name ?? ""; color: Theme.text; font { pixelSize: Theme.px(13); weight: Font.Medium } }
+            Glyph { id: star; visible: row.item.favourite === true; anchors.verticalCenter: parent.verticalCenter; name: "star"; size: Theme.px(13); color: Theme.dark ? "#ffd257" : "#c98a00" }
         }
-        Text { width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText; text: row.item.running ? qsTr("Playing") : row.item.starting ? qsTr("Starting…") : !row.item.there ? qsTr("Its disk isn't there") : !row.item.ready ? qsTr("Being downloaded or updated") : Say.source(row.item.source); color: row.item.running || row.item.starting ? Theme.good : Theme.dim; font.pixelSize: 11 }
+        Text { width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText; text: row.item.running ? qsTr("Playing") : row.item.starting ? qsTr("Starting…") : !row.item.there ? qsTr("Its disk isn't there") : !row.item.ready ? qsTr("Being downloaded or updated") : Say.source(row.item.source); color: row.item.running || row.item.starting ? Theme.good : Theme.dim; font.pixelSize: Theme.px(11) }
     }
     Row {
         id: numbers
         anchors { right: go.left; rightMargin: 10; verticalCenter: parent.verticalCenter }
-        component Cell: Text { horizontalAlignment: Text.AlignRight; elide: Text.ElideRight; textFormat: Text.PlainText; color: Theme.dim; font { pixelSize: 12; features: ({ "tnum": 1 }) } }
-        Cell { width: 96; text: row.item.played > 59 ? Say.time(row.item.played) : "" }
-        Cell { visible: row.wide; width: 110; text: Say.ago(row.item.last) }
-        Cell { visible: row.wide; width: 84; text: row.item.size > 0 ? Say.bytes(row.item.size) : "" }
+        component Cell: Text { horizontalAlignment: Text.AlignRight; elide: Text.ElideRight; textFormat: Text.PlainText; color: Theme.dim; font { pixelSize: Theme.px(12); features: ({ "tnum": 1 }) } }
+        Cell { width: Theme.px(96); text: row.item.played > 59 ? Say.time(row.item.played) : "" }
+        Cell { visible: row.wide; width: Theme.px(110); text: Say.ago(row.item.last) }
+        Cell { visible: row.wide; width: Theme.px(84); text: row.item.size > 0 ? Say.bytes(row.item.size) : "" }
     }
-    GlyphButton { id: go; anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter } activeFocusOnTab: false; enabled: row.item.there === true && !row.item.running; opacity: enabled ? 1 : 0.3; glyph: "play-arrow"; size: 20; tint: Theme.accent; label: qsTr("Play"); onClicked: row.app.play(row.item.key) }
+    GlyphButton { id: go; anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter } activeFocusOnTab: false; enabled: row.item.there === true && !row.item.running; opacity: enabled ? 1 : 0.3; glyph: "play-arrow"; size: Theme.px(20); tint: Theme.accent; label: qsTr("Play"); onClicked: row.app.play(row.item.key) }
 }

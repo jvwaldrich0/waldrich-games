@@ -7,7 +7,8 @@ Window {
     id: window
     required property var desk // Desk
     readonly property bool filled: visibility === Window.Maximized || visibility === Window.FullScreen
-    readonly property bool compact: width < 860 // without a side, and a game covers the list
+    readonly property bool compact: width < Theme.px(860) // without a side, and a game covers the list
+    readonly property int sideWidth: compact ? 0 : Theme.px(210)
     readonly property bool sheetOpen: [question, picker, preferences, own].some(s => s.open)
     readonly property bool covered: compact && chosen !== ""
     readonly property var views: {
@@ -34,8 +35,8 @@ Window {
     title: (views.find(v => v.id === desk.view)?.name ?? "") + " — Games"
     width: 1160
     height: 760
-    minimumWidth: 380
-    minimumHeight: 480
+    minimumWidth: Math.max(380, Theme.px(380))
+    minimumHeight: Math.max(480, Math.min(Theme.px(480), Screen.desktopAvailableHeight * 0.9))
     visible: true
 
     function back() { // to the eyes
@@ -192,7 +193,7 @@ Window {
     Rectangle {
         visible: !window.compact
         anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: window.filled ? 0 : 1 }
-        width: 209
+        width: window.sideWidth - 1
         topLeftRadius: window.filled ? 0 : 11
         bottomLeftRadius: topLeftRadius
         color: Theme.side()
@@ -207,21 +208,21 @@ Window {
                 window.startSystemMove();
         }
         onDoubleClicked: mouse => {
-            if (mouse.y < 48)
+            if (mouse.y < Theme.px(48))
                 window.filled ? window.showNormal() : window.showMaximized();
         }
     }
-    Side { visible: !window.compact; enabled: !window.sheetOpen; width: 210; height: parent.height; app: window }
+    Side { visible: !window.compact; enabled: !window.sheetOpen; width: window.sideWidth; height: parent.height; app: window }
 
     Item {
         id: main
         enabled: !window.sheetOpen // or Tab would leave the sheet
-        anchors { fill: parent; leftMargin: window.compact ? 12 : 222; rightMargin: window.compact ? 12 : 16; topMargin: 12; bottomMargin: window.compact ? 12 : 16 }
+        anchors { fill: parent; leftMargin: window.compact ? 12 : window.sideWidth + 12; rightMargin: window.compact ? 12 : 16; topMargin: 12; bottomMargin: window.compact ? 12 : 16 }
         Item {
             id: head
             width: parent.width
-            height: window.compact ? 74 : 34
-            Text { visible: !window.compact; textFormat: Text.PlainText; x: 4; height: 34; verticalAlignment: Text.AlignVCenter; width: Math.max(0, finder.x - 16); elide: Text.ElideRight; text: window.views.find(v => v.id === window.desk.view)?.name ?? ""; color: Theme.text; font { pixelSize: 19; weight: Font.DemiBold } }
+            height: window.compact ? finder.y + finder.height : Theme.px(34)
+            Text { visible: !window.compact; textFormat: Text.PlainText; x: 4; height: Theme.px(34); verticalAlignment: Text.AlignVCenter; width: Math.max(0, finder.x - 16); elide: Text.ElideRight; text: window.views.find(v => v.id === window.desk.view)?.name ?? ""; color: Theme.text; font { pixelSize: Theme.px(19); weight: Font.DemiBold } }
             Chip { // instead of the side
                 id: where
                 visible: window.compact
@@ -229,14 +230,14 @@ Window {
                 y: 2
                 text: window.views.find(v => v.id === window.desk.view)?.name ?? ""
                 glyph: window.views.find(v => v.id === window.desk.view)?.glyph ?? ""
-                onClicked: picker.show(window.views.map(v => ({ name: v.name, glyph: v.glyph, symbol: String(v.count || "") })), window.views.findIndex(v => v.id === window.desk.view), i => window.go(window.views[i].id), mapToItem(null, 0, 32))
+                onClicked: picker.show(window.views.map(v => ({ name: v.name, glyph: v.glyph, symbol: String(v.count || "") })), window.views.findIndex(v => v.id === window.desk.view), i => window.go(window.views[i].id), mapToItem(null, 0, height + 4))
             }
             Finder {
                 id: finder
                 desk: window.desk
                 list: window.sight ?? stage
-                y: window.compact ? 38 : -1
-                width: window.compact ? parent.width : Math.min(260, parent.width - 340)
+                y: window.compact ? 10 + Theme.px(28) : -1
+                width: window.compact ? parent.width : Math.min(Theme.px(260), parent.width - Theme.px(340))
                 anchors { right: window.compact ? parent.right : corner.left; rightMargin: window.compact ? 0 : 10 }
             }
             Row {
@@ -244,8 +245,8 @@ Window {
                 anchors.right: parent.right
                 y: 1
                 spacing: 2
-                component Button: GlyphButton { width: 32; height: 32 }
-                Button { glyph: "tune"; label: qsTr("Sort by"); onClicked: window.order(mapToItem(null, -120, 36)) }
+                component Button: GlyphButton { width: Theme.px(32); height: width }
+                Button { glyph: "tune"; label: qsTr("Sort by"); onClicked: window.order(mapToItem(null, -120, height + 4)) }
                 Button { glyph: window.desk.choices.list ? "grid-view" : "view-list"; label: window.desk.choices.list ? qsTr("As covers") : qsTr("As a list"); onClicked: window.desk.choose("list", !window.desk.choices.list) }
                 Button { glyph: "add"; label: qsTr("Add a game"); onClicked: own.begin() }
                 Button { glyph: "settings"; label: qsTr("Preferences"); onClicked: preferences.open = true }
@@ -256,7 +257,7 @@ Window {
             property int currentIndex: 0
             property int count: 0
             function positionViewAtBeginning() {}
-            anchors { fill: parent; topMargin: head.height + 8; rightMargin: !window.compact && window.chosen ? 356 : 0 }
+            anchors { fill: parent; topMargin: head.height + 8; rightMargin: !window.compact && window.chosen ? 16 + details.width : 0 }
             visible: !window.covered
             enabled: visible
             transform: Translate { id: slide }
@@ -270,10 +271,10 @@ Window {
                 id: cards
                 GridView {
                     id: grid
-                    readonly property int columns: Math.max(2, Math.floor(width / 172))
+                    readonly property int columns: Math.max(2, Math.floor(width / Theme.px(172)))
                     model: window.desk.shown
                     cellWidth: Math.floor(width / columns)
-                    cellHeight: Math.round((cellWidth - 16) * 1.5) + 56
+                    cellHeight: Math.round((cellWidth - 16) * 1.5) + 22 + Theme.px(34)
                     clip: true
                     reuseItems: true
                     cacheBuffer: 400
@@ -314,10 +315,10 @@ Window {
             Column { // nothing to show
                 visible: window.desk.shown.count === 0
                 anchors.centerIn: parent
-                width: Math.min(380, parent.width - 40)
+                width: Math.min(Theme.px(380), parent.width - 40)
                 spacing: 10
-                Glyph { anchors.horizontalCenter: parent.horizontalCenter; size: 44; name: window.desk.words ? "search" : "sports-esports"; color: Theme.faint }
-                Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; textFormat: Text.PlainText; text: window.desk.reading ? qsTr("Looking for your games…") : window.desk.words ? qsTr("No game with these words") : window.desk.view === "favourites" ? qsTr("No favourites yet") : window.desk.view === "recent" ? qsTr("Nothing was played yet") : window.desk.view === "hidden" ? qsTr("Nothing is hidden") : qsTr("No games found"); color: Theme.text; font { pixelSize: 15; weight: Font.DemiBold } }
+                Glyph { anchors.horizontalCenter: parent.horizontalCenter; size: Theme.px(44); name: window.desk.words ? "search" : "sports-esports"; color: Theme.faint }
+                Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; textFormat: Text.PlainText; text: window.desk.reading ? qsTr("Looking for your games…") : window.desk.words ? qsTr("No game with these words") : window.desk.view === "favourites" ? qsTr("No favourites yet") : window.desk.view === "recent" ? qsTr("Nothing was played yet") : window.desk.view === "hidden" ? qsTr("Nothing is hidden") : qsTr("No games found"); color: Theme.text; font { pixelSize: Theme.px(15); weight: Font.DemiBold } }
                 Words { visible: text !== ""; horizontalAlignment: Text.AlignHCenter; text: window.desk.reading || window.desk.words ? "" : window.desk.view === "all" ? qsTr("Waldrich Games looks in Steam, Heroic, Lutris, Bottles, Flatpak and the applications menu. A game that none of them knows can be added.") : "" }
                 PillButton { visible: window.desk.view === "all" && !window.desk.words && !window.desk.reading; anchors.horizontalCenter: parent.horizontalCenter; glyph: "add"; text: qsTr("Add a game"); onClicked: own.begin() }
             }
@@ -331,12 +332,12 @@ Window {
             enabled: on
             opacity: on ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: Theme.quick } }
-            width: window.compact ? parent.width : 340
+            width: window.compact ? parent.width : Theme.px(340)
             anchors { right: parent.right; top: parent.top; bottom: parent.bottom; topMargin: head.height + 8 }
             onClosed: { window.chosen = ""; window.rest(); }
         }
     }
-    WindowButtons { x: 18; y: 17.5; window: window }
+    WindowButtons { x: 18; y: 1.5 + Theme.px(16); window: window }
 
     Toast { id: note; z: 60; lift: 18 }
     PreferencesSheet { id: preferences; app: window; z: 20 }

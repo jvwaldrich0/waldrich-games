@@ -82,10 +82,10 @@ At rest, and while a game runs, both use no processor at all, and the minimized 
 
 ## Install
 
-You need Qt 6.9 or later, KWindowSystem 6, SQLite, libyaml, libevdev, systemd, CMake and a C++20 compiler. On Arch Linux:
+You need Qt 6.9 or later, KConfig 6, KWindowSystem 6, SQLite, libyaml, libevdev, systemd, CMake and a C++20 compiler. On Arch Linux:
 
 ```sh
-sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem sqlite libyaml libevdev
+sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kconfig kwindowsystem sqlite libyaml libevdev
 git clone https://github.com/jvwaldrich0/waldrich-games
 cd waldrich-games
 ./install.sh

@@ -16,6 +16,7 @@ class Cover : public QQuickPaintedItem
     Q_PROPERTY(QString key MEMBER m_key NOTIFY changed)
     Q_PROPERTY(int stamp MEMBER m_stamp NOTIFY changed) // another one when the cover is another one
     Q_PROPERTY(qreal radius MEMBER m_radius NOTIFY changed)
+    Q_PROPERTY(qreal textScale MEMBER m_textScale NOTIFY textScaleChanged) // of the name in it
     Q_PROPERTY(bool small MEMBER m_small NOTIFY changed) // no name in it
     Q_PROPERTY(bool found READ found NOTIFY answered)
 
@@ -27,6 +28,7 @@ public:
 
 Q_SIGNALS:
     void changed();
+    void textScaleChanged();
     void answered();
 
 protected:
@@ -39,7 +41,7 @@ private:
     QPointer<Desk> m_desk;
     QString m_key, m_asked, m_name;
     int m_stamp = 0;
-    qreal m_radius = 12;
+    qreal m_radius = 12, m_textScale = 1;
     bool m_small = false;
     quint64 m_job = 0;
     QImage m_image;

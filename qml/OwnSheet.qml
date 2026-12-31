@@ -39,7 +39,7 @@ Sheet {
         id: program
         width: parent.width
         label: qsTr("Program")
-        room: 30
+        room: 2 + Theme.px(28)
         onAccepted: sheet.save()
         GlyphButton { anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter } glyph: "folder-open"; label: qsTr("Choose"); onClicked: { files.active = true; files.item.open(); } }
     }
