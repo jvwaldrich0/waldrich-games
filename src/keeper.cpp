@@ -192,6 +192,17 @@ void Keeper::write()
         qWarning("The times can't be written to %s", qPrintable(Times::path()));
 }
 
+QList<Keeper::Played> Keeper::games() const
+{
+    const auto marks = Shelf::read().marks; // hidden a moment ago, it isn't told any more
+    QList<Played> out;
+    for (auto it = m_games.cbegin(); it != m_games.cend(); ++it)
+        if (!marks.value(it.key()).hidden)
+            out << Played{it.key(), it->name, qMax(it->last, m_times.totals.value(it.key()).last)};
+    std::ranges::sort(out, [](const Played &a, const Played &b) { return std::tie(b.last, a.name, a.key) < std::tie(a.last, b.name, b.key); });
+    return out;
+}
+
 QString Keeper::State()
 {
     const auto shown = [&](const QString &key) { return m_games.value(key).hidden ? QString() : m_games.value(key).name; };
@@ -201,13 +212,9 @@ QString Keeper::State()
             running << QJsonObject{{u"key"_s, game.session.key}, {u"name"_s, shown(game.session.key)}, {u"from"_s, game.session.from}, {u"since"_s, game.session.since}, {u"seconds"_s, (Times::clock() - game.session.from) / 1000}};
     for (auto it = m_starting.cbegin(); it != m_starting.cend(); ++it)
         starting << QJsonObject{{u"key"_s, it.key()}, {u"name"_s, shown(it.key())}};
-    QList<std::pair<qint64, QString>> last;
-    for (auto it = m_games.cbegin(); it != m_games.cend(); ++it)
-        if (const qint64 when = qMax(it->last, m_times.totals.value(it.key()).last); when && !it->hidden && !m_playing.contains(it.key()))
-            last << std::pair(when, it.key());
-    std::ranges::sort(last, std::greater());
-    for (const auto &[when, key] : last.first(qMin<qsizetype>(5, last.size())))
-        recent << QJsonObject{{u"key"_s, key}, {u"name"_s, m_games[key].name}, {u"last"_s, when}};
+    for (const Played &game : games())
+        if (game.last && !m_playing.contains(game.key) && recent.size() < 5)
+            recent << QJsonObject{{u"key"_s, game.key}, {u"name"_s, game.name}, {u"last"_s, game.last}};
     return QString::fromUtf8(QJsonDocument(QJsonObject{
         {u"running"_s, running}, {u"starting"_s, starting}, {u"recent"_s, recent},
         {u"hold"_s, m_times.hold}, {u"holding"_s, m_hush.holding()}, {u"revoked"_s, m_hush.revoked()},

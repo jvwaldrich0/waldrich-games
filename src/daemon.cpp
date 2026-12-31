@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The service that knows which game runs. Between the beginning of a game and its end it sleeps.
+#include "finder.h"
 #include "keeper.h"
 
 #include <QCommandLineParser>
@@ -32,6 +33,8 @@ int main(int argc, char *argv[])
     parser.process(app);
 
     Keeper keeper(Spotter::usual());
+    Finder finder(&keeper);
+    Answers answers(&finder, QStringLiteral(APP_ID));
     if (!keeper.claim()) {
         qWarning("There is no session bus, or another program has the name " APP_ID);
         return 1;

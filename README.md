@@ -101,6 +101,10 @@ systemctl --user status waldrich-games.service
 
 [Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) shows the game that runs and its time, starts the last ones, and can hold the notices. It isn't needed.
 
+### In the search of the desktop
+
+Plasma's search finds your games by name, but not the hidden ones, and starts them as this window does. So does what else follows the [protocol of Waldrich](https://github.com/jvwaldrich0/waldrich/blob/main/docs/protocol.md), which also gets the ones you played last. *System Settings → Search → Plasma Search* turns it off.
+
 ## Keyboard and controller
 
 | Keys | Controller | |
@@ -132,7 +136,7 @@ Early, and developed on one machine: Arch Linux, Plasma 6.7, Qt 6.12. **No real 
 - Not known: games of Heroic's other shops, programs that you start in Bottles itself, and the size of workshop items.
 - Not tried: a screen reader, a real controller, Snap.
 
-The interface is in English, Portuguese and Spanish; the languages are in `i18n/`. To run the tests: `cmake --build build --target tst_library tst_service tst_covers tst_window && ctest --test-dir build`. They make a home and a bus of their own, and can't start a launcher that you have.
+The interface is in English, Portuguese and Spanish; the languages are in `i18n/`. To run the tests: `cmake --build build --target waldrich-gamesd tst_library tst_service tst_covers tst_window tst_look tst_answers && ctest --test-dir build`. `tst_answers` is there when KRunner is. They make a home and a bus of their own, and can't start a launcher that you have.
 
 ## License
 
