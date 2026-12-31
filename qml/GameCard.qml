@@ -30,6 +30,7 @@ Item {
         width: card.width - 16
         height: Math.round(width * 1.5)
         radius: 13
+        textScale: Desktop.textScale
         desk: card.app.desk
         key: card.item.key ?? ""
         stamp: card.item.cover ?? 0
@@ -41,10 +42,10 @@ Item {
         visible: card.item.running || card.item.starting
         anchors { left: face.left; top: face.top; margins: 8 }
         width: live.width + 16
-        height: 21
-        radius: 10.5
+        height: Theme.px(21)
+        radius: height / 2
         color: "#d9101012"
-        Text { id: live; anchors.centerIn: parent; textFormat: Text.PlainText; text: card.item.running ? qsTr("Playing") : qsTr("Starting…"); color: "#32d15a"; font { pixelSize: 11; weight: Font.DemiBold } }
+        Text { id: live; anchors.centerIn: parent; textFormat: Text.PlainText; text: card.item.running ? qsTr("Playing") : qsTr("Starting…"); color: "#32d15a"; font { pixelSize: Theme.px(11); weight: Font.DemiBold } }
     }
     MouseArea {
         id: area
@@ -64,14 +65,14 @@ Item {
         opacity: area.containsMouse && card.item.there && !card.item.running && !card.item.starting ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: Theme.quick } }
         anchors { right: face.right; bottom: face.bottom; margins: 9 }
-        width: 38
-        height: 38
-        radius: 19
+        width: Theme.px(38)
+        height: width
+        radius: width / 2
         color: Theme.accent
-        Glyph { anchors.centerIn: parent; name: "play-arrow"; size: 22; color: "#ffffff" }
+        Glyph { anchors.centerIn: parent; name: "play-arrow"; size: Theme.px(22); color: Theme.accentText }
         TapHandler { onTapped: card.app.play(card.item.key); gesturePolicy: TapHandler.WithinBounds }
     }
-    Glyph { visible: card.item.favourite === true; anchors { right: face.right; top: face.top; margins: 9 } name: "star"; size: 17; color: "#ffd257" }
-    Text { id: title; anchors { left: face.left; right: face.right; top: face.bottom; topMargin: 7; leftMargin: 2 } elide: Text.ElideRight; textFormat: Text.PlainText; text: card.item.name ?? ""; color: Theme.text; font { pixelSize: 13; weight: Font.Medium } }
-    Text { id: state; anchors { left: title.left; right: title.right; top: title.bottom; topMargin: 1 } elide: Text.ElideRight; textFormat: Text.PlainText; text: !card.item.there ? qsTr("Its disk isn't there") : !card.item.ready ? qsTr("Being downloaded or updated") : card.item.played > 59 ? Say.time(card.item.played) : card.item.last ? Say.ago(card.item.last) : qsTr("Never played"); color: Theme.dim; font { pixelSize: 11; features: ({ "tnum": 1 }) } }
+    Glyph { visible: card.item.favourite === true; anchors { right: face.right; top: face.top; margins: 9 } name: "star"; size: Theme.px(17); color: "#ffd257" }
+    Text { id: title; anchors { left: face.left; right: face.right; top: face.bottom; topMargin: 7; leftMargin: 2 } elide: Text.ElideRight; textFormat: Text.PlainText; text: card.item.name ?? ""; color: Theme.text; font { pixelSize: Theme.px(13); weight: Font.Medium } }
+    Text { id: state; anchors { left: title.left; right: title.right; top: title.bottom; topMargin: 1 } elide: Text.ElideRight; textFormat: Text.PlainText; text: !card.item.there ? qsTr("Its disk isn't there") : !card.item.ready ? qsTr("Being downloaded or updated") : card.item.played > 59 ? Say.time(card.item.played) : card.item.last ? Say.ago(card.item.last) : qsTr("Never played"); color: Theme.dim; font { pixelSize: Theme.px(11); features: ({ "tnum": 1 }) } }
 }

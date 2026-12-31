@@ -49,10 +49,10 @@ Rectangle {
         Column {
             id: left
             width: parent.width - right.width - 10
-            Text { width: parent.width; wrapMode: Text.Wrap; textFormat: Text.PlainText; text: parent.parent.name; color: Theme.dim; font.pixelSize: 12 }
-            Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; textFormat: Text.PlainText; text: parent.parent.note; color: Theme.faint; font.pixelSize: 11 }
+            Text { width: parent.width; wrapMode: Text.Wrap; textFormat: Text.PlainText; text: parent.parent.name; color: Theme.dim; font.pixelSize: Theme.px(12) }
+            Text { visible: text !== ""; width: parent.width; wrapMode: Text.Wrap; textFormat: Text.PlainText; text: parent.parent.note; color: Theme.faint; font.pixelSize: Theme.px(11) }
         }
-        Text { id: right; anchors.right: parent.right; width: Math.min(implicitWidth, parent.width * 0.62); wrapMode: Text.WrapAnywhere; horizontalAlignment: Text.AlignRight; textFormat: Text.PlainText; text: parent.value; color: Theme.text; font { pixelSize: 12; weight: Font.Medium; features: ({ "tnum": 1 }) } }
+        Text { id: right; anchors.right: parent.right; width: Math.min(implicitWidth, parent.width * 0.62); wrapMode: Text.WrapAnywhere; horizontalAlignment: Text.AlignRight; textFormat: Text.PlainText; text: parent.value; color: Theme.text; font { pixelSize: Theme.px(12); weight: Font.Medium; features: ({ "tnum": 1 }) } }
     }
     component Way: Rectangle { // something to do or to open
         id: way
@@ -73,12 +73,12 @@ Rectangle {
         Accessible.onPressAction: chosen()
         Keys.onReturnPressed: chosen()
         Keys.onSpacePressed: chosen()
-        Glyph { x: 11; anchors.verticalCenter: parent.verticalCenter; size: 16; name: way.glyph; color: way.danger ? Theme.danger : Theme.dim }
+        Glyph { x: 11; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(16); name: way.glyph; color: way.danger ? Theme.danger : Theme.dim }
         Column {
             id: words
-            anchors { left: parent.left; leftMargin: 37; right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
-            Text { width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText; text: way.name; color: way.danger ? Theme.danger : Theme.text; font.pixelSize: 12 }
-            Text { visible: text !== ""; width: parent.width; elide: way.note.startsWith("/") ? Text.ElideMiddle : Text.ElideNone; wrapMode: way.note.startsWith("/") ? Text.NoWrap : Text.WordWrap; textFormat: Text.PlainText; text: way.note; color: Theme.dim; font.pixelSize: 11 }
+            anchors { left: parent.left; leftMargin: 21 + Theme.px(16); right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
+            Text { width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText; text: way.name; color: way.danger ? Theme.danger : Theme.text; font.pixelSize: Theme.px(12) }
+            Text { visible: text !== ""; width: parent.width; elide: way.note.startsWith("/") ? Text.ElideMiddle : Text.ElideNone; wrapMode: way.note.startsWith("/") ? Text.NoWrap : Text.WordWrap; textFormat: Text.PlainText; text: way.note; color: Theme.dim; font.pixelSize: Theme.px(11) }
         }
         MouseArea { id: over; anchors.fill: parent; hoverEnabled: true; onClicked: way.chosen() }
     }
@@ -107,13 +107,13 @@ Rectangle {
             spacing: 12
             Item {
                 width: parent.width
-                height: 144
-                Cover { id: face; width: 96; height: 144; radius: 12; desk: panel.desk; key: panel.it.key ?? ""; stamp: panel.it.cover ?? 0; opacity: panel.it.there === false ? 0.4 : 1 }
+                height: face.height
+                Cover { id: face; width: Theme.px(96); height: Theme.px(144); radius: 12; textScale: Desktop.textScale; desk: panel.desk; key: panel.it.key ?? ""; stamp: panel.it.cover ?? 0; opacity: panel.it.there === false ? 0.4 : 1 }
                 Column {
-                    anchors { left: face.right; leftMargin: 14; right: parent.right; top: parent.top; topMargin: 30 }
+                    anchors { left: face.right; leftMargin: 14; right: parent.right; top: parent.top; topMargin: 2 + Theme.px(28) }
                     spacing: 4
-                    Text { width: parent.width; wrapMode: Text.Wrap; maximumLineCount: 4; elide: Text.ElideRight; textFormat: Text.PlainText; text: panel.it.name ?? ""; color: Theme.text; font { pixelSize: 17; weight: Font.DemiBold } }
-                    Text { width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText; text: Say.source(panel.it.source ?? "") + (panel.it.shortcut ? "  ·  " + qsTr("shortcut") : ""); color: Theme.dim; font.pixelSize: 12 }
+                    Text { width: parent.width; wrapMode: Text.Wrap; maximumLineCount: 4; elide: Text.ElideRight; textFormat: Text.PlainText; text: panel.it.name ?? ""; color: Theme.text; font { pixelSize: Theme.px(17); weight: Font.DemiBold } }
+                    Text { width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText; text: Say.source(panel.it.source ?? "") + (panel.it.shortcut ? "  ·  " + qsTr("shortcut") : ""); color: Theme.dim; font.pixelSize: Theme.px(12) }
                 }
                 Row {
                     anchors { right: parent.right; rightMargin: -6; top: parent.top; topMargin: -6 }
@@ -125,7 +125,7 @@ Rectangle {
             PillButton {
                 id: start
                 width: parent.width
-                implicitHeight: 40
+                implicitHeight: Theme.px(40)
                 primary: true
                 enabled: panel.it.startable === true && !panel.it.running && !panel.it.starting
                 glyph: panel.it.running || panel.it.starting ? "" : "play-arrow"

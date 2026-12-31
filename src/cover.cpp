@@ -19,6 +19,7 @@ Cover::Cover(QQuickItem *parent)
     : QQuickPaintedItem(parent)
 {
     connect(this, &Cover::changed, this, &Cover::ask);
+    connect(this, &Cover::textScaleChanged, this, [this] { update(); });
 }
 
 Cover::~Cover()
@@ -120,7 +121,7 @@ void Cover::paint(QPainter *painter)
         painter->drawText(box, Qt::AlignCenter, m_name.left(1).toUpper());
         return;
     }
-    font.setPixelSize(qBound(11, int(box.width() / 9), 26));
+    font.setPixelSize(qBound(qRound(11 * m_textScale), int(box.width() / 9), qRound(26 * m_textScale)));
     painter->setFont(font);
     const QRectF words = box.adjusted(12, icon ? box.height() * 0.7 : 12, -12, -12);
     painter->drawText(words, (icon ? Qt::AlignHCenter | Qt::AlignTop : Qt::AlignLeft | Qt::AlignBottom) | Qt::TextWordWrap, m_name);
